@@ -856,3 +856,28 @@ body {
     font-size: 1.35rem;
   }
 }
+.llm-key-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  background: var(--panel-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 12px;
+  margin-bottom: 12px;
+}
+
+.llm-key-bar input {
+  flex: 1.4;
+  min-width: 210px;
+  padding: 7px 11px;
+  font-size: 0.82rem;
+}
+
+.llm-key-bar select {
+  flex: 0.8;
+  min-width: 170px;
+  padding: 7px 10px;
+  font-size: 0.82rem;
+}
