@@ -1,1 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MP CM Helpline 181 — Grievance Root-Cause Intelligence</title>
 
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
+  <!-- Leaflet Geospatial Map -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- Chart.js Analytics -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- HERO HEADER -->
+    <header class="hero-card">
+      <div class="hero-top">
+        <div>
+          <div class="eyebrow">PUBLIC SERVICE MANAGEMENT DEPT • MADHYA PRADESH • CM HELPLINE 181</div>
+          <h1>Grievance Root-Cause Intelligence &amp; Repeat-Complaint Prevention</h1>
+          <p class="hero-sub">
+            Moving beyond ticket classification to systemic root-cause clustering, repeat-hotspot detection, resolution-quality signals, and preventive officer action tracking.
+          </p>
+        </div>
+        <div class="guardrail-banner">
+          <span class="dot-live"></span>
+          <div>
+            <strong>Advisory-Only Governance Mode</strong>
+            <small>Zero automated adverse action • PII auto-redacted</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="badge-row">
+        <span class="badge badge-cyan">Hindi / Hinglish / English NLP</span>
+        <span class="badge badge-cyan">Char N-Gram Duplicate Engine</span>
+        <span class="badge badge-cyan">MP Geospatial Hotspots</span>
+        <span class="badge badge-green">Consented STT Gate</span>
+        <span class="badge badge-green">Explainable &amp; Auditable</span>
+      </div>
+    </header>
+
+    <!-- FILTER & DATA CONTROL BAR -->
+    <section class="control-bar">
+      <div class="control-group">
+        <label for="districtFilter">MP District Scope</label>
+        <select id="districtFilter">
+          <option value="ALL">All 5 Pilot Districts</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="deptFilter">Line Department</label>
+        <select id="deptFilter">
+          <option value="ALL">All Line Departments</option>
+        </select>
+      </div>
+
+      <div class="control-group slider-group">
+        <label for="dupThreshold">Near-Duplicate Threshold: <span id="dupThresholdVal">0.55</span></label>
+        <input type="range" id="dupThreshold" min="0.40" max="0.85" step="0.05" value="0.55" />
+      </div>
+
+      <div class="control-group upload-group">
+        <label for="csvUpload">Upload De-identified CSV (Optional)</label>
+        <div class="upload-actions">
+          <input type="file" id="csvUpload" accept=".csv" />
+          <button type="button" id="resetDataBtn" class="btn-secondary">Reset Sample</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 SUCCESS MEASURE KPI CARDS -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Repeat Complaint Rate</div>
+        <div class="kpi-value" id="kpiRepeatRate">--%</div>
+        <div class="kpi-sub" id="kpiTotalTickets">Loading tickets...</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">Classification F1</div>
+        <div class="kpi-value" id="kpiF1">0.00</div>
+        <div class="kpi-sub">Weighted bilingual taxonomy F1</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">Root-Cause Acceptance</div>
+        <div class="kpi-value" id="kpiAcceptance">--%</div>
+        <div class="kpi-sub" id="kpiReviewedCount">0 clusters officer-reviewed</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">Action Closure Rate</div>
+        <div class="kpi-value" id="kpiClosure">--%</div>
+        <div class="kpi-sub">Preventive interventions verified</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">Time to Spot Surge</div>
+        <div class="kpi-value" id="kpiDetectTime">4.2 hrs</div>
+        <div class="kpi-sub" id="kpiAlertCount">0 active 7-day trend alerts</div>
+      </div>
+    </section>
+
+    <!-- NAVIGATION TABS -->
+    <nav class="tabs-nav" role="tablist">
+      <button class="tab-btn active" data-tab="tab-geo">🗺️ Geospatial &amp; Trend Alerts</button>
+      <button class="tab-btn" data-tab="tab-clusters">🧠 Root-Cause Clusters &amp; Officer Loop</button>
+      <button class="tab-btn" data-tab="tab-live">⚡ Live Bilingual &amp; Consented Voice Analyzer</button>
+      <button class="tab-btn" data-tab="tab-gov">🔒 Governance, Privacy &amp; MP Pilot</button>
+    </nav>
+
+    <!-- TAB 1: GEOSPATIAL & TREND ALERTS -->
+    <main id="tab-geo" class="tab-panel active">
+      <section class="panel-block">
+        <div class="section-head">
+          <h2>🚨 Early Trend &amp; Surge Alerts (7-Day Rolling Window)</h2>
+          <span class="muted-tag">Compares last 7 days vs prior 7-day baseline</span>
+        </div>
+        <div id="alertsContainer" class="alerts-grid"></div>
+      </section>
+
+      <div class="two-col-grid">
+        <section class="panel-block">
+          <div class="section-head">
+            <h2>📍 MP District &amp; Ward Repeat-Hotspot Map</h2>
+            <span class="muted-tag">Bubble size = volume • Color = repeat rate</span>
+          </div>
+          <div id="mpMap" class="map-container"></div>
+        </section>
+
+        <section class="panel-block">
+          <div class="section-head">
+            <h2>📊 Repeat Rate vs Premature Closures by Dept</h2>
+            <span class="muted-tag">Resolution-quality diagnostic</span>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="deptChart"></canvas>
+          </div>
+        </section>
+      </div>
+
+      <section class="panel-block">
+        <div class="section-head">
+          <h2>📈 30-Day Daily Grievance Volume: Total vs Repeat / Reopened</h2>
+          <span class="muted-tag">Identifies emerging systemic failure waves</span>
+        </div>
+        <div class="chart-wrap chart-short">
+          <canvas id="trendChart"></canvas>
+        </div>
+      </section>
+    </main>
+
+    <!-- TAB 2: ROOT-CAUSE CLUSTERS & OFFICER FEEDBACK LOOP -->
+    <main id="tab-clusters" class="tab-panel">
+      <section class="panel-block">
+        <div class="section-head">
+          <h2>🔍 Prioritized Systemic Root-Cause Clusters</h2>
+          <span class="muted-tag">Click any row to inspect explainable summary &amp; log preventive action</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Cluster</th>
+                <th>District &amp; Hotspot Ward</th>
+                <th>Department</th>
+                <th>Category</th>
+                <th>Tickets</th>
+                <th>Repeat %</th>
+                <th>Reopen/Unsat %</th>
+                <th>Trend</th>
+                <th>Priority</th>
+                <th>Officer Status</th>
+              </tr>
+            </thead>
+            <tbody id="clusterTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <div id="clusterDetailPanel" class="two-col-grid detail-grid">
+        <section class="panel-block">
+          <div class="section-head">
+            <h2 id="detailTitle">Select a Cluster Above</h2>
+            <span class="mono-tag" id="detailAuditId">AUDIT: --</span>
+          </div>
+          <p class="meta-line" id="detailMeta"></p>
+
+          <div class="explain-box" id="detailSummary"></div>
+
+          <div class="mini-metrics">
+            <div class="mini-card">
+              <span>Resolution-Quality Signal</span>
+              <strong id="detailQuality">--</strong>
+            </div>
+            <div class="mini-card">
+              <span>SLA Breach Rate</span>
+              <strong id="detailSla">--%</strong>
+            </div>
+            <div class="mini-card">
+              <span>Near-Duplicate Tickets</span>
+              <strong id="detailNearDup">0</strong>
+            </div>
+          </div>
+
+          <h3 class="sub-heading">🛠️ Recommended Preventive Interventions</h3>
+          <p class="muted-text" id="detailStandard"></p>
+          <ol id="detailInterventions" class="action-list"></ol>
+
+          <details class="sample-expander">
+            <summary>📄 View De-identified Sample Grievances in This Cluster</summary>
+            <div class="table-wrap">
+              <table class="data-table compact-table">
+                <thead>
+                  <tr>
+                    <th>Ticket ID</th>
+                    <th>Ward</th>
+                    <th>Status</th>
+                    <th>Reopens</th>
+                    <th>De-identified Text</th>
+                  </tr>
+                </thead>
+                <tbody id="detailSampleTickets"></tbody>
+              </table>
+            </div>
+          </details>
+        </section>
+
+        <section class="panel-block">
+          <div class="section-head">
+            <h2>👮 Officer Feedback &amp; Intervention Loop</h2>
+            <span class="badge badge-green">Human-in-the-Loop</span>
+          </div>
+          <p class="muted-text">
+            Department officers validate AI root-cause findings and track preventive closures. Updates live Acceptance &amp; Action Closure KPIs above.
+          </p>
+
+          <form id="officerForm" class="stack-form">
+            <div class="form-field">
+              <label>Selected Cluster</label>
+              <input type="text" id="fbClusterLabel" readonly />
+              <input type="hidden" id="fbClusterId" />
+            </div>
+
+            <div class="form-field">
+              <label for="fbDecision">Root-Cause Review Decision</label>
+              <select id="fbDecision">
+                <option value="Accepted Root Cause">Accepted Root Cause</option>
+                <option value="Needs Field Verification">Needs Field Verification</option>
+                <option value="Rejected / Reclassify">Rejected / Reclassify</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="fbStatus">Preventive Intervention Status</label>
+              <select id="fbStatus">
+                <option value="Pending Review">Pending Review</option>
+                <option value="Planned">Planned</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Action Closed - Verified">Action Closed - Verified</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="fbRole">Reviewing Officer Role (De-identified)</label>
+              <input type="text" id="fbRole" value="District Nodal Officer" required />
+            </div>
+
+            <div class="form-field">
+              <label for="fbNotes">Ground Verification &amp; Preventive Action Notes</label>
+              <textarea id="fbNotes" rows="4" placeholder="e.g., Scheduled pressure leak audit in Kolar Ward 12; monitoring 14-day repeat rate..."></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary full-width">💾 Save Officer Review &amp; Update KPIs</button>
+            <div id="fbSavedMsg" class="toast-msg hidden"></div>
+          </form>
+        </section>
+      </div>
+    </main>
+
+    <!-- TAB 3: LIVE BILINGUAL & CONSENTED SPEECH-TO-TEXT ANALYZER -->
+    <main id="tab-live" class="tab-panel">
+      <section class="panel-block">
+        <div class="section-head">
+          <h2>⚡ Real-Time Bilingual Grievance Triage &amp; Root-Cause Matcher</h2>
+          <span class="muted-tag">Supports Devanagari Hindi, Hinglish &amp; English</span>
+        </div>
+
+        <div class="sample-btn-row">
+          <button type="button" class="btn-secondary sample-btn" data-sample="water">💧 Sample: Hinglish Water + Phone PII</button>
+          <button type="button" class="btn-secondary sample-btn" data-sample="ration">🌾 Sample: Hindi Ration + Aadhaar PII</button>
+          <button type="button" class="btn-secondary sample-btn" data-sample="power">⚡ Sample: English Power + Email PII</button>
+        </div>
+
+        <div class="channel-row">
+          <label class="radio-pill">
+            <input type="radio" name="inputChannel" value="text" checked />
+            <span>📝 Text Grievance (CM Helpline Portal / App)</span>
+          </label>
+          <label class="radio-pill">
+            <input type="radio" name="inputChannel" value="voice" />
+            <span>🎙️ Consented Speech-to-Text (181 Voice Call)</span>
+          </label>
+        </div>
+
+        <!-- Mandatory Consent Gate for Speech-to-Text -->
+        <div id="voiceConsentBox" class="consent-box hidden">
+          <label class="checkbox-label">
+            <input type="checkbox" id="voiceConsentCheck" />
+            <span><strong>Mandatory Guardrail:</strong> I confirm explicit citizen consent has been recorded for Speech-to-Text processing and automatic PII redaction.</span>
+          </label>
+          <div class="voice-controls">
+            <button type="button" id="micBtn" class="btn-secondary" disabled>🎙️ Start Browser Voice Dictation (Hindi/English)</button>
+            <span id="voiceStatus" class="muted-text">Consent required before activating voice transcription.</span>
+          </div>
+        </div>
+
+        <div class="two-col-form">
+          <div class="form-field">
+            <label for="liveDistrict">District</label>
+            <select id="liveDistrict"></select>
+          </div>
+          <div class="form-field">
+            <label for="liveWard">Ward / Locality</label>
+            <select id="liveWard"></select>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="liveInputText">Incoming Grievance Text or Consented Voice Transcript</label>
+          <textarea id="liveInputText" rows="4">Ward 12 Kolar mein 5 din se nal mein ganda paani aa raha hai aur pipeline leak hai. Mera mobile 9826011223 hai, pichli complaint bina fix kiye close kar di.</textarea>
+        </div>
+
+        <button type="button" id="analyzeBtn" class="btn-primary">🔎 Analyze Grievance, Redact PII &amp; Match Root Cause</button>
+      </section>
+
+      <section id="liveResultPanel" class="panel-block hidden">
+        <div class="section-head">
+          <h2>🧪 Live Analysis &amp; Audit Output</h2>
+          <span class="badge badge-green">No Automated Adverse Action</span>
+        </div>
+
+        <div class="mini-metrics three-col">
+          <div class="mini-card">
+            <span>Predicted Line Department</span>
+            <strong id="resDept">--</strong>
+          </div>
+          <div class="mini-card">
+            <span>Mapped Taxonomy Category</span>
+            <strong id="resCategory">--</strong>
+          </div>
+          <div class="mini-card">
+            <span>NLP Match Confidence</span>
+            <strong id="resConfidence">--%</strong>
+          </div>
+        </div>
+
+        <div class="redaction-box">
+          <div class="redaction-head">
+            <strong>🛡️ Privacy-Redacted Output (Safe for Storage &amp; Officer View)</strong>
+            <span id="resPiiBadge" class="badge badge-green"></span>
+          </div>
+          <pre id="resRedactedText"></pre>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="sub-panel">
+            <h3>🧠 Likely Root Cause &amp; Preventive Playbook</h3>
+            <div class="explain-box" id="resRootCause"></div>
+            <p class="muted-text" id="resSignals"></p>
+            <ol id="resInterventions" class="action-list"></ol>
+            <div id="resClusterLink" class="cluster-alert-link hidden"></div>
+          </div>
+
+          <div class="sub-panel">
+            <h3>🔁 Near-Duplicate &amp; Repeat History Check</h3>
+            <div id="resDupAlert" class="dup-status"></div>
+            <div class="table-wrap">
+              <table class="data-table compact-table">
+                <thead>
+                  <tr>
+                    <th>Ticket ID</th>
+                    <th>Location</th>
+                    <th>Similarity</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="resSimilarTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <details class="sample-expander">
+          <summary>📋 Inspect Auditable Model Output Record (JSON)</summary>
+          <pre id="resAuditJson" class="json-pre"></pre>
+        </details>
+      </section>
+    </main>
+
+    <!-- TAB 4: GOVERNANCE, PRIVACY & MP PILOT PLAN -->
+    <main id="tab-gov" class="tab-panel">
+      <section class="panel-block">
+        <div class="section-head">
+          <h2>🔒 Safety, Legal &amp; Governance Guardrails</h2>
+          <span class="badge badge-green">Policy-Enforced</span>
+        </div>
+
+        <div class="guardrail-grid">
+          <div class="guardrail-card green-border">
+            <h3>1. No Automated Adverse Action</h3>
+            <p>All outputs are strictly advisory and diagnostic. The platform never triggers automated disciplinary notices, penalties, or blacklisting against complainants or government officers.</p>
+          </div>
+          <div class="guardrail-card cyan-border">
+            <h3>2. Citizen Identity Protection</h3>
+            <p><strong id="govPiiCount">0</strong> sensitive PII entities (mobile numbers, 12-digit Aadhaar/govt IDs, emails) were automatically redacted prior to clustering and dashboard display.</p>
+          </div>
+          <div class="guardrail-card amber-border">
+            <h3>3. Explainable &amp; Auditable Outputs</h3>
+            <p>Every root-cause cluster carries a deterministic Audit ID, matched bilingual keywords, and human-in-the-loop officer verification logs.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="two-col-grid">
+        <section class="panel-block">
+          <div class="section-head">
+            <h2>🧹 PII Redaction Proof (De-identified Output)</h2>
+            <span class="muted-tag">Raw PII never leaves ingestion layer</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table compact-table">
+              <thead>
+                <tr>
+                  <th>Ticket ID</th>
+                  <th>District</th>
+                  <th>Redacted Fields</th>
+                  <th>Safe De-identified Text</th>
+                </tr>
+              </thead>
+              <tbody id="piiSampleBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel-block">
+          <div class="section-head">
+            <h2>📜 Live Model &amp; Officer Audit Trail</h2>
+            <span class="muted-tag">Immutable session log</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table compact-table">
+              <thead>
+                <tr>
+                  <th>Timestamp</th>
+                  <th>Module</th>
+                  <th>Action</th>
+                  <th>Guardrail Check</th>
+                </tr>
+              </thead>
+              <tbody id="auditTrailBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <section class="panel-block">
+        <div class="section-head">
+          <h2>🚀 Proposed MP Pilot Deployment Roadmap (8–12 Weeks)</h2>
+          <span class="muted-tag">1 Line Department • 3–5 Districts • Shadow-Mode Trial</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Phase</th>
+                <th>Stage</th>
+                <th>Pilot Scope</th>
+                <th>Key Deliverable &amp; Success Measure</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Weeks 1–3</strong></td>
+                <td>De-identified Historical Calibration</td>
+                <td>1 Department (e.g., PHE) across 3–5 MP Districts</td>
+                <td>Baseline repeat complaint rate, bilingual taxonomy Classification F1, and PII redaction audit</td>
+              </tr>
+              <tr>
+                <td><strong>Weeks 4–8</strong></td>
+                <td>Shadow-Mode Trial</td>
+                <td>Parallel run alongside CM Helpline 181 workflow</td>
+                <td>Weekly explainable root-cause briefs for Nodal Officers with zero workflow disruption</td>
+              </tr>
+              <tr>
+                <td><strong>Weeks 9–12</strong></td>
+                <td>Preventive Action Loop &amp; Evaluation</td>
+                <td>Targeted ward interventions on top recurring clusters</td>
+                <td>Measure repeat-complaint reduction, officer review acceptance %, and action closure rate</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      MP CM Helpline 181 Root-Cause Intelligence Prototype • Built for PromptWars P1 • Advisory-Only Civic AI
+    </footer>
+  </div>
+
+  <!-- Main NLP & Dashboard Engine -->
+  <script src="engine.js"></script>
+</body>
+</html>
