@@ -109,4 +109,1536 @@
     }
 
     .kpi-val {
-      font-size: 1
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-top: 4px;
+      color: var(--text);
+    }
+
+    .kpi-sub {
+      font-size: 0.75rem;
+      color: var(--blue);
+      margin-top: 2px;
+    }
+
+    /* NAV TABS */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      background: var(--panel);
+      color: var(--sub);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn:hover { border-color: var(--cyan); color: #fff; }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #0891b2, #0284c7);
+      border-color: var(--cyan);
+      color: #fff;
+    }
+
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    /* PANELS */
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .panel-head h2 {
+      font-size: 1.06rem;
+      font-weight: 700;
+    }
+
+    .muted { color: var(--muted); font-size: 0.82rem; }
+
+    /* FILTER BAR */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: flex-end;
+      margin-bottom: 14px;
+    }
+
+    .field { flex: 1; min-width: 190px; }
+
+    .field label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    select, input[type="text"], textarea {
+      width: 100%;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid #2b3952;
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 0.88rem;
+      font-family: inherit;
+    }
+
+    select:focus, input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--cyan);
+    }
+
+    .btn {
+      background: linear-gradient(135deg, #06b6d4, #0284c7);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-outline {
+      background: #131e33;
+      color: var(--sub);
+      border: 1px solid #2c3c57;
+      border-radius: 8px;
+      padding: 8px 13px;
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .btn-outline:hover { border-color: var(--cyan); color: var(--cyan); }
+
+    /* BADGES */
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .b-red { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
+    .b-amber { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.4); }
+    .b-cyan { background: rgba(0, 229, 255, 0.13); color: #67e8f9; border: 1px solid rgba(0, 229, 255, 0.35); }
+    .b-green { background: rgba(16, 185, 129, 0.15); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); }
+
+    /* REPEATED PROBLEM CARDS (CORE FEATURE) */
+    .problem-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 14px;
+    }
+
+    .problem-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .problem-card.surge-high { border-left: 4px solid var(--red); }
+    .problem-card.surge-med { border-left: 4px solid var(--amber); }
+    .problem-card.surge-low { border-left: 4px solid var(--cyan); }
+
+    .p-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .p-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .p-dept {
+      font-size: 0.78rem;
+      color: var(--blue);
+      font-weight: 600;
+    }
+
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: #080e1a;
+      border: 1px solid #1a2438;
+      border-radius: 8px;
+      padding: 9px;
+      text-align: center;
+    }
+
+    .stat-strip span { display: block; font-size: 0.68rem; color: var(--muted); text-transform: uppercase; }
+    .stat-strip strong { display: block; font-size: 1.05rem; margin-top: 2px; }
+
+    .bar-track {
+      width: 100%;
+      height: 9px;
+      background: #172136;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #00e5ff, #38bdf8);
+    }
+
+    .bar-fill.danger { background: linear-gradient(90deg, #f59e0b, #ef4444); }
+
+    .bar-caption {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--sub);
+      margin-bottom: 4px;
+    }
+
+    .root-box {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 0.83rem;
+    }
+
+    .sol-box {
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 0.82rem;
+    }
+
+    .sol-box ol { padding-left: 18px; margin-top: 5px; color: var(--sub); }
+    .sol-box li { margin-bottom: 4px; }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 6px;
+      border-top: 1px solid #192338;
+      flex-wrap: wrap;
+    }
+
+    /* TWO COL VISUALS (PURE SVG MAP + SHARE BARS) */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 16px;
+    }
+
+    .svg-map-wrap {
+      background: #080e1a;
+      border: 1px solid #1d2a42;
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .svg-map-wrap svg {
+      width: 100%;
+      height: 310px;
+      display: block;
+    }
+
+    .share-row {
+      margin-bottom: 12px;
+    }
+
+    .share-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      margin-bottom: 4px;
+    }
+
+    /* LIVE ANALYZER */
+    .sample-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .channel-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .radio-opt {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--card);
+      border: 1px solid #2b3952;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    .consent-box {
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 8px;
+      padding: 11px 13px;
+      margin-bottom: 12px;
+      font-size: 0.84rem;
+      color: #fde68a;
+    }
+
+    .code-box {
+      background: #050912;
+      border: 1px solid #1d2a42;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      color: #a7f3d0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 8px 0 12px;
+    }
+
+    /* TABLES */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+
+    th {
+      background: #090f1d;
+      color: var(--muted);
+      text-align: left;
+      padding: 9px 11px;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 9px 11px;
+      border-bottom: 1px solid #172133;
+      color: var(--sub);
+      vertical-align: top;
+    }
+
+    /* OFFICER MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal-card {
+      background: var(--panel);
+      border: 1px solid rgba(0, 229, 255, 0.45);
+      border-radius: 14px;
+      max-width: 560px;
+      width: 100%;
+      padding: 20px;
+    }
+
+    .modal-card h3 { margin-bottom: 6px; font-size: 1.05rem; }
+
+    .form-stack { display: flex; flex-direction: column; gap: 11px; margin-top: 12px; }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: #065f46;
+      border: 1px solid #34d399;
+      color: #ecfdf5;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      z-index: 1000;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.78rem;
+      margin-top: 22px;
+    }
+
+    @media (max-width: 960px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 520px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+      .problem-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- HEADER -->
+    <header class="hero">
+      <div>
+        <div class="eyebrow">MP CM Helpline 181 • AI Repeat-Complaint Control Room</div>
+        <h1>Grievance Root-Cause Intelligence &amp; Preventive Solution Engine</h1>
+        <p>
+          Citizens ki baar-baar aane wali complaints ko AI automatically group karta hai — Control Room ko har repeated problem ka exact complaint count, percentage share, root cause aur preventive solution dikhata hai.
+        </p>
+      </div>
+      <div class="status-pill">
+        <strong>🛡️ Privacy &amp; Governance Active</strong>
+        PII Auto-Redacted • Zero Automated Penalties
+      </div>
+    </header>
+
+    <!-- 5 LIVE KPIs -->
+    <section class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">Total Complaints</div>
+        <div class="kpi-val" id="kpiTotal">0</div>
+        <div class="kpi-sub" id="kpiRepeatSummary">0 repeated (0%)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Top Repeated Problem</div>
+        <div class="kpi-val" id="kpiTopPct">0%</div>
+        <div class="kpi-sub" id="kpiTopName">Loading...</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">AI Classification F1</div>
+        <div class="kpi-val" id="kpiF1">0.00</div>
+        <div class="kpi-sub">Hindi / Hinglish / English NLP</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Officer Acceptance</div>
+        <div class="kpi-val" id="kpiAccept">0%</div>
+        <div class="kpi-sub" id="kpiReviewMeta">0 problems reviewed</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Preventive Fix Closed</div>
+        <div class="kpi-val" id="kpiClosure">0%</div>
+        <div class="kpi-sub" id="kpiSurgeCount">0 active 7-day surges</div>
+      </div>
+    </section>
+
+    <!-- NAVIGATION -->
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="tab-control">🖥️ Control Room: Repeated Problems &amp; Solutions</button>
+      <button class="tab-btn" data-tab="tab-citizen">⚡ Live AI Complaint Detector (Add &amp; Test)</button>
+      <button class="tab-btn" data-tab="tab-audit">🔒 Privacy Redaction, Audit Log &amp; MP Pilot</button>
+    </nav>
+
+    <!-- TAB 1: CONTROL ROOM DASHBOARD -->
+    <main id="tab-control" class="tab-pane active">
+      <section class="panel">
+        <div class="panel-head">
+          <h2>🎯 Control Room Filters</h2>
+          <span class="muted">Filter by MP District or Line Department to inspect repeated issues</span>
+        </div>
+        <div class="filters">
+          <div class="field">
+            <label for="filterDistrict">MP District</label>
+            <select id="filterDistrict">
+              <option value="ALL">All 5 MP Districts</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filterDept">Line Department</label>
+            <select id="filterDept">
+              <option value="ALL">All Departments</option>
+            </select>
+          </div>
+          <div>
+            <button type="button" class="btn-outline" id="btnResetFilters">Reset Filters</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- MAIN REPEATED PROBLEMS + % + COUNT + SOLUTION -->
+      <section class="panel">
+        <div class="panel-head">
+          <h2>🚨 AI-Detected Repeated Problems (Count, % Share, Root Cause &amp; Solutions)</h2>
+          <span class="badge b-cyan" id="clusterCountBadge">0 Clusters Active</span>
+        </div>
+        <div id="problemCardsGrid" class="problem-grid"></div>
+      </section>
+
+      <!-- VISUALS: PURE SVG MP MAP + PERCENTAGE BREAKDOWN -->
+      <div class="two-col">
+        <section class="panel">
+          <div class="panel-head">
+            <h2>📍 Madhya Pradesh Repeat-Hotspot Map</h2>
+            <span class="muted">Click any district bubble to filter Control Room</span>
+          </div>
+          <div class="svg-map-wrap">
+            <svg id="mpSvgMap" viewBox="0 0 600 340" aria-label="Madhya Pradesh Hotspot Map"></svg>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>📊 Share of Total Complaints (%) by Problem</h2>
+            <span class="muted">Exact complaint count + percentage share</span>
+          </div>
+          <div id="shareBarsContainer"></div>
+        </section>
+      </div>
+    </main>
+
+    <!-- TAB 2: LIVE CITIZEN COMPLAINT & AI DETECTOR -->
+    <main id="tab-citizen" class="tab-pane">
+      <section class="panel">
+        <div class="panel-head">
+          <h2>⚡ Citizen Complaint Simulator — Live AI Detection &amp; Control Room Sync</h2>
+          <span class="muted">Hindi, Hinglish ya English mein complaint likho — AI repeat cluster detect karke Control Room update karega</span>
+        </div>
+
+        <div class="sample-row">
+          <button type="button" class="btn-outline sample-btn" data-key="water">💧 Hinglish: Paani Pipeline + Phone PII</button>
+          <button type="button" class="btn-outline sample-btn" data-key="ration">🌾 Hindi: Ration Biometric + Aadhaar PII</button>
+          <button type="button" class="btn-outline sample-btn" data-key="power">⚡ English: Transformer Outage + Email PII</button>
+          <button type="button" class="btn-outline sample-btn" data-key="road">🛣️ Hinglish: Road Potholes Repeat</button>
+        </div>
+
+        <div class="channel-bar">
+          <label class="radio-opt">
+            <input type="radio" name="channelMode" value="text" checked />
+            <span>📝 Text Complaint (Portal / App)</span>
+          </label>
+          <label class="radio-opt">
+            <input type="radio" name="channelMode" value="voice" />
+            <span>🎙️ Consented Speech-to-Text (181 Call)</span>
+          </label>
+        </div>
+
+        <div id="voiceConsentPanel" class="consent-box hidden">
+          <label style="display:flex; gap:8px; align-items:flex-start; cursor:pointer;">
+            <input type="checkbox" id="voiceConsentCheck" style="margin-top:3px;" />
+            <span><strong>Mandatory Privacy Guardrail:</strong> Citizen ne 181 voice call ke Speech-to-Text analysis aur PII masking ke liye explicit consent diya hai.</span>
+          </label>
+        </div>
+
+        <div class="filters">
+          <div class="field">
+            <label for="liveDistrict">District</label>
+            <select id="liveDistrict"></select>
+          </div>
+          <div class="field">
+            <label for="liveWard">Ward / Area</label>
+            <select id="liveWard"></select>
+          </div>
+        </div>
+
+        <div class="field" style="margin-bottom:12px;">
+          <label for="liveText">Citizen Grievance Text (Hindi / Hinglish / English)</label>
+          <textarea id="liveText" rows="4">Ward 12 Kolar mein 5 din se nal mein ganda paani aa raha hai aur pipeline leak hai. Mera number 9826011223 hai, pichli 181 complaint bina fix kiye close kar di.</textarea>
+        </div>
+
+        <button type="button" class="btn" id="btnRunAI">🔎 Detect Repeat Pattern &amp; Push to Control Room</button>
+      </section>
+
+      <section id="liveResultBox" class="panel hidden">
+        <div class="panel-head">
+          <h2>🧠 AI Instant Analysis &amp; Control Room Match</h2>
+          <span class="badge b-green">Live Control Room Count Updated</span>
+        </div>
+
+        <div class="stat-strip" style="margin-bottom:12px;">
+          <div><span>Detected Problem</span><strong id="outCategory" style="color:#00e5ff;">--</strong></div>
+          <div><span>Exact Count in Control Room</span><strong id="outCount">0</strong></div>
+          <div><span>Problem Share (%)</span><strong id="outShare">0%</strong></div>
+        </div>
+
+        <div>
+          <strong style="font-size:0.84rem;">🛡️ Privacy-Redacted Complaint (Safe for Control Room):</strong>
+          <span id="outPiiTag" class="badge b-green" style="margin-left:8px;"></span>
+          <div class="code-box" id="outRedacted"></div>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <div class="root-box" id="outRootCause" style="margin-bottom:10px;"></div>
+            <div class="sol-box" id="outSolutions"></div>
+          </div>
+          <div>
+            <h3 style="font-size:0.92rem; margin-bottom:8px;">🔁 Matching Past Repeated Complaints</h3>
+            <div id="outDupStatus" style="margin-bottom:8px;"></div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Ticket</th><th>Location</th><th>Match %</th><th>Status</th></tr>
+                </thead>
+                <tbody id="outSimilarBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- TAB 3: GOVERNANCE, PRIVACY & MP PILOT -->
+    <main id="tab-audit" class="tab-pane">
+      <section class="panel">
+        <div class="panel-head">
+          <h2>🔒 Safety, Privacy &amp; Governance Guardrails</h2>
+          <span class="badge b-green">100% Advisory Only</span>
+        </div>
+        <div class="problem-grid">
+          <div class="root-box">
+            <strong>1. Zero Automated Adverse Action</strong><br />
+            AI sirf root causes aur preventive solutions suggest karta hai. Kisi bhi citizen ya government officer ke khilaaf automatic penalty ya disciplinary action block hai.
+          </div>
+          <div class="sol-box">
+            <strong>2. Automatic PII Redaction</strong><br />
+            <strong id="govPiiTotal">0</strong> phone numbers, 12-digit Aadhaar IDs aur emails automatically mask kiye gaye hain taaki citizen identity safe rahe.
+          </div>
+          <div class="root-box">
+            <strong>3. MP 8–12 Week Shadow-Mode Pilot</strong><br />
+            1 Line Department (e.g. PHE) + 3–5 MP Districts par pehle historical data calibration, phir shadow-mode trial aur repeat-rate drop measurement.
+          </div>
+        </div>
+      </section>
+
+      <div class="two-col">
+        <section class="panel">
+          <div class="panel-head">
+            <h2>🧹 De-identified Tickets (PII Redaction Proof)</h2>
+            <span class="muted">Sensitive numbers replaced with safe tokens</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Ticket ID</th><th>District</th><th>Masked</th><th>Safe Text</th></tr>
+              </thead>
+              <tbody id="piiTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>📜 Control Room Audit Log</h2>
+            <span class="muted">Tracks every AI detection &amp; officer action</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Time</th><th>Module</th><th>Event</th><th>Guardrail</th></tr>
+              </thead>
+              <tbody id="auditTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      MP CM Helpline 181 — Grievance Root-Cause Intelligence • Self-Contained Offline-Ready AI Prototype
+    </footer>
+  </div>
+
+  <!-- OFFICER FEEDBACK MODAL -->
+  <div id="officerModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3 id="modalTitle">Control Room Officer Action</h3>
+      <p class="muted" id="modalSub">Verify AI root cause and track preventive solution closure</p>
+
+      <form id="officerForm" class="form-stack">
+        <input type="hidden" id="modalKey" />
+        <div class="field">
+          <label for="modalDecision">Root-Cause Verification</label>
+          <select id="modalDecision">
+            <option value="Accepted Root Cause">Accepted Root Cause</option>
+            <option value="Needs Field Audit">Needs Field Audit</option>
+            <option value="Reclassify">Reclassify</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="modalStatus">Preventive Solution Status</label>
+          <select id="modalStatus">
+            <option value="Pending Review">Pending Review</option>
+            <option value="Team Dispatched">Team Dispatched</option>
+            <option value="Preventive Fix Verified">Preventive Fix Verified</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="modalNotes">Control Room Action Note</label>
+          <textarea id="modalNotes" rows="3" placeholder="e.g., PHE engineering team assigned to Kolar Ward 12 feeder leak audit..."></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-outline" id="btnCloseModal">Cancel</button>
+          <button type="submit" class="btn">💾 Save Action &amp; Update KPIs</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toastBox" class="toast hidden"></div>
+
+  <script>
+    (function () {
+      /* =====================================================================
+         1. KNOWLEDGE BASE: MP DISTRICTS, TAXONOMY, ROOT CAUSES & SOLUTIONS
+         ===================================================================== */
+      const DISTRICTS = {
+        Bhopal:   { x: 265, y: 175, wards: ["Ward 12 - Kolar", "Ward 45 - Arera", "Ward 28 - Bairagarh", "Ward 62 - Govindpura"] },
+        Indore:   { x: 165, y: 215, wards: ["Ward 18 - Vijay Nagar", "Ward 31 - Palasia", "Ward 54 - Rau", "Ward 09 - Rajwada"] },
+        Jabalpur: { x: 430, y: 190, wards: ["Ward 14 - Civil Lines", "Ward 22 - Adhartal", "Ward 39 - Garha", "Ward 07 - Wright Town"] },
+        Gwalior:  { x: 315, y: 65,  wards: ["Ward 11 - Lashkar", "Ward 29 - Morar", "Ward 42 - Thatipur", "Ward 05 - City Centre"] },
+        Ujjain:   { x: 155, y: 165, wards: ["Ward 08 - Freeganj", "Ward 19 - Mahakal Area", "Ward 33 - Nanakheda", "Ward 41 - Rishi Nagar"] }
+      };
+
+      const KB = {
+        "Water Supply Disruption": {
+          dept: "Public Health Engineering (PHE)",
+          keywords: ["water", "paani", "pani", "nal", "pipeline", "pipe", "tanker", "leak", "leakage", "pressure", "ganda", "mitti", "valve", "पानी", "पाइपलाइन", "सप्लाई", "गंदा", "नल"],
+          rootCause: "Purani feeder pipeline mein leakage aur overhead tank ka low pressure — temporary tanker se issue solve nahi ho raha.",
+          solutions: [
+            "Hotspot ward ki main feeder pipeline par immediate pressure & leak audit team bhejo.",
+            "Distribution line flush karke chlorine test ke baad hi ticket close allow karo.",
+            "Permanent valve repair hone tak affected lanes mein scheduled water tanker routing fix karo."
+          ]
+        },
+        "Frequent Power Outage & Low Voltage": {
+          dept: "MPMKVVCL / Energy Department",
+          keywords: ["power", "bijli", "electricity", "transformer", "voltage", "feeder", "trip", "tripped", "fuse", "outage", "motor", "11kv", "बिजली", "ट्रांसफार्मर", "फॉल्ट", "वोल्टेज"],
+          rootCause: "Overloaded 11kV feeder aur unbalanced transformer — har baar sirf fuse badal kar ticket close karne se shaam ko dobara trip hota hai.",
+          solutions: [
+            "Peak-hour (7 PM–10 PM) load balancing audit karke overloaded phase shift karo.",
+            "Bar-bar fuse replace karne ke bajay transformer capacity augmentation schedule karo.",
+            "Preventive jumper & insulator maintenance drive chalao taaki repeat outages ruk sakein."
+          ]
+        },
+        "PDS Ration & e-POS Failure": {
+          dept: "Food & Civil Supplies",
+          keywords: ["ration", "pds", "pos", "e-pos", "biometric", "fingerprint", "wheat", "stock", "dealer", "dukan", "quota", "राशन", "बायोमेट्रिक", "दुकान", "मशीन"],
+          rootCause: "Ration shop par e-POS biometric failure aur monthly stock portal sync mein delay — citizens ko 3–4 baar chakkar lagane pad rahe hain.",
+          solutions: [
+            "High-failure FPS shops par OTP / iris fallback verification turant enable karo.",
+            "Distribution start hone se 48 ghante pehle automated stock-sync check run karo.",
+            "Shop khulne ka verified timing SMS / ward notice par publish karo."
+          ]
+        },
+        "Drainage Blockage & Garbage Pickup": {
+          dept: "Urban Administration (ULB)",
+          keywords: ["kachra", "garbage", "waste", "drain", "drainage", "nali", "silt", "choked", "safai", "smell", "van", "gaadi", "gali", "सफाई", "नाली", "कचरे", "जाम"],
+          rootCause: "Door-to-door garbage van ka route skip hona aur naali mein silt jamna — sirf ek spot saaf karne se paani phir bhar jata hai.",
+          solutions: [
+            "Garbage collection vans ke GPS route logs audit karke skipped lanes par alert lagao.",
+            "Spot-clearing ke bajay pure hotspot ward ka preventive drain desilting drive chalao.",
+            "Ticket close karne se pehle same ward coordinates ka geo-tagged after-photo mandatory karo."
+          ]
+        },
+        "Road Potholes & Utility Digging": {
+          dept: "Public Works Department (PWD)",
+          keywords: ["road", "pothole", "potholes", "gaddhe", "waterlogging", "patch", "patchwork", "trench", "cable", "khod", "kichad", "सड़क", "गड्ढे", "खुदाई", "मरम्मत"],
+          rootCause: "Cable/pipeline khudai ke baad bina proper sub-base aur drainage slope ke patchwork — 1 hafte mein road phir toot jaati hai.",
+          solutions: [
+            "Utility trench cutting ke baad joint PWD-utility restoration sign-off mandatory karo.",
+            "Repeat pothole stretches par temporary patch ke bajay full sub-base resurfacing karo.",
+            "Roadside storm-water drains clear karo taaki waterlogging se road dobara na ukhde."
+          ]
+        },
+        "Land Mutation & Khasra Delay": {
+          dept: "Revenue Department",
+          keywords: ["namantaran", "mutation", "khasra", "patwari", "tehsil", "land", "verification", "map", "pending", "भूमि", "नामांतरण", "खसरा", "लंबित"],
+          rootCause: "Patwari verification stage par files 60+ din se stuck hain aur digitized Khasra map sync nahi hone se citizens repeat tickets daalte hain.",
+          solutions: [
+            "30+ din se pending mutation files ke liye weekly tehsil-level clearance camp lagao.",
+            "Affected circle ke Khasra map mismatches ko batch-mode mein reconcile karo.",
+            "Citizens ko automatic stage-wise SMS update bhejo taaki blind follow-up tickets kam hon."
+          ]
+        }
+      };
+
+      const SCENARIOS = [
+        {
+          cat: "Water Supply Disruption", district: "Bhopal", ward: "Ward 12 - Kolar", weight: 52, surge: true,
+          texts: [
+            "Ward 12 Kolar mein 5 din se nal mein ganda aur kam pressure ka paani aa raha hai, pipeline leak hai.",
+            "No drinking water supply for 4 days in our lane, feeder valve leaks daily. Contact 9826012345.",
+            "पानी की सप्लाई बहुत कम प्रेशर से आ रही है और पाइपलाइन से गंदा पानी मिल रहा है।",
+            "Repeat complaint: tanker nahi aaya aur pichli 181 ticket bina pipe fix kiye close kar di."
+          ]
+        },
+        {
+          cat: "Frequent Power Outage & Low Voltage", district: "Indore", ward: "Ward 18 - Vijay Nagar", weight: 46, surge: true,
+          texts: [
+            "Roz shaam 7 se 10 baje tak transformer trip ho jata hai aur voltage bahut low rehta hai.",
+            "Frequent power cuts every evening due to overloaded 11kV feeder in Vijay Nagar.",
+            "हमारे क्षेत्र में ट्रांसफार्मर बार-बार फॉल्ट हो रहा है, बिजली 6 घंटे से बंद है।",
+            "Ticket closed saying fuse replaced, same transformer tripped again in 10 hours. Call 9425098765."
+          ]
+        },
+        {
+          cat: "PDS Ration & e-POS Failure", district: "Gwalior", ward: "Ward 29 - Morar", weight: 38, surge: true,
+          texts: [
+            "Ration dukan par e-POS machine mein fingerprint match nahi ho raha, 3 baar wapas bhej diya.",
+            "Fair price shop dealer says wheat stock not synced on portal, families sent back empty-handed.",
+            "राशन की दुकान पर बायोमेट्रिक मशीन काम नहीं कर रही। आधार 4521 8890 1234।",
+            "Reopened grievance: monthly ration quota still pending after previous ticket marked resolved."
+          ]
+        },
+        {
+          cat: "Drainage Blockage & Garbage Pickup", district: "Ujjain", ward: "Ward 08 - Freeganj", weight: 34, surge: false,
+          texts: [
+            "Kachra gaadi 1 hafte se gali mein nahi aayi, nali jam hone se ganda paani road par beh raha hai.",
+            "Open drain completely choked with silt and plastic near school, bad smell and mosquitoes.",
+            "सफाई कर्मचारी नियमित नहीं आ रहे हैं, नाली जाम है और कचरे का ढेर लगा हुआ है।",
+            "Previous complaint closed with photo of another street, our drain blockage is untouched."
+          ]
+        },
+        {
+          cat: "Road Potholes & Utility Digging", district: "Jabalpur", ward: "Ward 22 - Adhartal", weight: 30, surge: false,
+          texts: [
+            "Cable bichhane ke baad road khod kar chhod di, bade gaddhe ho gaye hain aur accidents ho rahe hain.",
+            "Severe potholes and waterlogging on main road; temporary patch washed away in 2 days.",
+            "सड़क पर गहरे गड्ढे हो गए हैं, खुदाई के बाद मरम्मत नहीं की गई। Email: ramesh.mp@gmail.com",
+            "Third repeat 181 ticket: patchwork lasts barely a week because road slope is broken."
+          ]
+        },
+        {
+          cat: "Land Mutation & Khasra Delay", district: "Bhopal", ward: "Ward 28 - Bairagarh", weight: 20, surge: false,
+          texts: [
+            "Namantaran application 90 din se pending hai, patwari verification report upload nahi hui.",
+            "Khasra correction applied online 2 months ago, tehsil portal still shows pending.",
+            "भूमि नामांतरण और खसरा सुधार का आवेदन कई महीनों से लंबित है।",
+            "Complaint closed without solving khasra map mismatch, forced to file repeat grievance."
+          ]
+        }
+      ];
+
+      const SAMPLES = {
+        water: {
+          district: "Bhopal", ward: "Ward 12 - Kolar",
+          text: "Ward 12 Kolar mein 5 din se nal mein ganda paani aa raha hai aur pipeline leak hai. Mera number 9826011223 hai, pichli 181 complaint bina fix kiye close kar di."
+        },
+        ration: {
+          district: "Gwalior", ward: "Ward 29 - Morar",
+          text: "राशन की दुकान पर बायोमेट्रिक मशीन काम नहीं कर रही है और पूरा राशन नहीं मिल रहा। मेरा आधार 4521 8890 1234 है, तीन बार शिकायत कर चुके हैं।"
+        },
+        power: {
+          district: "Indore", ward: "Ward 18 - Vijay Nagar",
+          text: "Frequent evening power outages in Vijay Nagar due to overloaded 11kV transformer. Fuse fixed yesterday, tripped again today. Contact: citizen.mp@gmail.com"
+        },
+        road: {
+          district: "Jabalpur", ward: "Ward 22 - Adhartal",
+          text: "Adhartal main road par cable khudai ke baad bade gaddhe ho gaye hain, doosri baar 181 par complaint daal rahe hain, patchwork 3 din mein ukhad gaya."
+        }
+      };
+
+      /* =====================================================================
+         2. STATE & HELPER FUNCTIONS
+         ===================================================================== */
+      const state = {
+        tickets: [],
+        clusters: [],
+        officerActions: {},
+        auditLog: []
+      };
+
+      function esc(s) {
+        return String(s ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function nowStr() {
+        const d = new Date();
+        const p = (n) => String(n).padStart(2, "0");
+        return `${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toastBox");
+        el.textContent = msg;
+        el.classList.remove("hidden");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.add("hidden"), 3200);
+      }
+
+      /* =====================================================================
+         3. NLP ENGINE: PII REDACTION, BILINGUAL TAXONOMY & SIMILARITY
+         ===================================================================== */
+      function redactPII(text) {
+        let clean = String(text || "");
+        const types = [];
+        if (/\b\d{4}[\s-]?\d{4}[\s-]?\d{4}\b/.test(clean)) {
+          clean = clean.replace(/\b\d{4}[\s-]?\d{4}[\s-]?\d{4}\b/g, "[REDACTED_ID]");
+          types.push("Aadhaar/ID");
+        }
+        if (/(?:\+91[\s-]?)?\b[6-9]\d{9}\b/.test(clean)) {
+          clean = clean.replace(/(?:\+91[\s-]?)?\b[6-9]\d{9}\b/g, "[REDACTED_PHONE]");
+          types.push("Phone");
+        }
+        if (/\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/.test(clean)) {
+          clean = clean.replace(/\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/g, "[REDACTED_EMAIL]");
+          types.push("Email");
+        }
+        return { clean, types };
+      }
+
+      function classifyText(text) {
+        const lower = String(text || "").toLowerCase();
+        let bestCat = "Water Supply Disruption";
+        let bestScore = 0;
+        let matched = [];
+
+        for (const [cat, meta] of Object.entries(KB)) {
+          const hits = meta.keywords.filter((kw) => lower.includes(kw));
+          if (hits.length > bestScore) {
+            bestScore = hits.length;
+            bestCat = cat;
+            matched = hits;
+          }
+        }
+        return {
+          category: bestScore > 0 ? bestCat : "General Civic Issue",
+          dept: bestScore > 0 ? KB[bestCat].dept : "Public Service Management Dept",
+          signals: matched.slice(0, 5),
+          confidence: bestScore > 0 ? Math.min(98, 58 + bestScore * 11) : 45
+        };
+      }
+
+      function ngrams(text) {
+        const s = " " + String(text || "").toLowerCase().replace(/\s+/g, " ").trim() + " ";
+        const map = new Map();
+        for (let i = 0; i <= s.length - 3; i++) {
+          const g = s.slice(i, i + 3);
+          map.set(g, (map.get(g) || 0) + 1);
+        }
+        let norm = 0;
+        map.forEach((v) => (norm += v * v));
+        return { map, norm: Math.sqrt(norm) || 1 };
+      }
+
+      function similarity(a, b) {
+        let dot = 0;
+        a.map.forEach((v, k) => {
+          const v2 = b.map.get(k);
+          if (v2) dot += v * v2;
+        });
+        return dot / (a.norm * b.norm);
+      }
+
+      function computeF1(tickets) {
+        const cats = [...new Set(tickets.map((t) => t.trueCategory))];
+        let wSum = 0, total = 0;
+        for (const c of cats) {
+          let tp = 0, fp = 0, fn = 0;
+          for (const t of tickets) {
+            const tr = t.trueCategory === c;
+            const pr = t.predCategory === c;
+            if (tr && pr) tp++;
+            else if (!tr && pr) fp++;
+            else if (tr && !pr) fn++;
+          }
+          const sup = tp + fn;
+          const p = tp + fp ? tp / (tp + fp) : 0;
+          const r = sup ? tp / sup : 0;
+          const f1 = p + r ? (2 * p * r) / (p + r) : 0;
+          wSum += f1 * sup;
+          total += sup;
+        }
+        return total ? (wSum / total) : 0;
+      }
+
+      /* =====================================================================
+         4. GENERATE REALISTIC MP 181 DATASET (220 COMPLAINTS)
+         ===================================================================== */
+      function initDataset() {
+        let seed = 1812026;
+        const rand = () => {
+          seed = (seed * 1664525 + 1013904223) % 4294967296;
+          return seed / 4294967296;
+        };
+
+        const districtKeys = Object.keys(DISTRICTS);
+        let idCounter = 1001;
+
+        SCENARIOS.forEach((sc) => {
+          for (let i = 0; i < sc.weight; i++) {
+            const useBias = rand() < 0.72;
+            const district = useBias ? sc.district : districtKeys[Math.floor(rand() * districtKeys.length)];
+            const dWards = DISTRICTS[district].wards;
+            const ward = useBias && rand() < 0.68 ? sc.ward : dWards[Math.floor(rand() * dWards.length)];
+            const daysAgo = sc.surge && rand() < 0.65 ? Math.floor(rand() * 7) : Math.floor(rand() * 28);
+            const rawText = sc.texts[Math.floor(rand() * sc.texts.length)];
+            const isRepeat = useBias ? rand() < 0.62 : rand() < 0.25;
+            const status = isRepeat
+              ? (rand() < 0.55 ? "Reopened" : "Closed - Unsatisfied")
+              : (rand() < 0.5 ? "Open" : "Closed - Resolved");
+
+            const { clean, types } = redactPII(rawText);
+            const cls = classifyText(clean);
+
+            state.tickets.push({
+              id: `MP181-${idCounter++}`,
+              daysAgo,
+              district,
+              ward,
+              trueCategory: sc.cat,
+              predCategory: cls.category,
+              dept: cls.dept,
+              signals: cls.signals,
+              cleanText: clean,
+              piiTypes: types,
+              isRepeat,
+              status,
+              vec: ngrams(clean)
+            });
+          }
+        });
+
+        // Pre-seed 2 officer reviews so Control Room KPIs show live progress
+        state.officerActions["Water Supply Disruption"] = {
+          decision: "Accepted Root Cause",
+          status: "Team Dispatched",
+          notes: "PHE leak-detection squad assigned to Ward 12 Kolar main feeder."
+        };
+        state.officerActions["Frequent Power Outage & Low Voltage"] = {
+          decision: "Accepted Root Cause",
+          status: "Preventive Fix Verified",
+          notes: "Load balancing completed on Vijay Nagar 11kV feeder; repeat calls monitored."
+        };
+
+        logAudit("AI Batch Engine", `Analyzed ${state.tickets.length} bilingual MP 181 grievances & redacted PII`, "PASS (Advisory Only)");
+      }
+
+      function logAudit(module, eventText, guardrail) {
+        state.auditLog.unshift({ time: nowStr(), module, eventText, guardrail });
+      }
+
+      /* =====================================================================
+         5. AGGREGATE & RENDER CONTROL ROOM DASHBOARD
+         ===================================================================== */
+      function getFilteredTickets() {
+        const d = document.getElementById("filterDistrict").value;
+        const dep = document.getElementById("filterDept").value;
+        return state.tickets.filter((t) => {
+          return (d === "ALL" || t.district === d) && (dep === "ALL" || t.dept === dep);
+        });
+      }
+
+      function computeClusters(tickets) {
+        const totalAll = tickets.length || 1;
+        const map = new Map();
+
+        tickets.forEach((t) => {
+          if (!map.has(t.predCategory)) map.set(t.predCategory, []);
+          map.get(t.predCategory).push(t);
+        });
+
+        const clusters = [];
+        map.forEach((list, cat) => {
+          const count = list.length;
+          const sharePct = Number(((count / totalAll) * 100).toFixed(1));
+          const repeatCount = list.filter((x) => x.isRepeat).length;
+          const repeatPct = Number(((repeatCount / count) * 100).toFixed(1));
+          const reopenedCount = list.filter((x) => x.status === "Reopened" || x.status === "Closed - Unsatisfied").length;
+          const reopenedPct = Number(((reopenedCount / count) * 100).toFixed(1));
+
+          // 7-day trend surge
+          const recent7 = list.filter((x) => x.daysAgo <= 6).length;
+          const prev7 = list.filter((x) => x.daysAgo > 6 && x.daysAgo <= 13).length;
+          const surgePct = Math.round(((recent7 - prev7) / Math.max(prev7, 1)) * 100);
+          const trend = recent7 >= 8 && surgePct >= 40 ? "CRITICAL SURGE" : (recent7 >= 5 && surgePct >= 20 ? "ELEVATED SPIKE" : "STABLE");
+
+          // Top Hotspot District & Ward
+          const locCount = new Map();
+          list.forEach((x) => {
+            const k = `${x.district} • ${x.ward}`;
+            locCount.set(k, (locCount.get(k) || 0) + 1);
+          });
+          const topLoc = [...locCount.entries()].sort((a, b) => b[1] - a[1])[0][0];
+
+          const kb = KB[cat] || {
+            dept: list[0].dept,
+            rootCause: "Localized service-delivery bottleneck requiring ground verification.",
+            solutions: [
+              "Assign field team to verify top hotspot ward.",
+              "Audit prematurely closed tickets before marking resolved."
+            ]
+          };
+
+          clusters.push({
+            category: cat,
+            dept: kb.dept,
+            count,
+            sharePct,
+            repeatCount,
+            repeatPct,
+            reopenedPct,
+            recent7,
+            surgePct,
+            trend,
+            hotspot: topLoc,
+            rootCause: kb.rootCause,
+            solutions: kb.solutions
+          });
+        });
+
+        clusters.sort((a, b) => b.count - a.count);
+        return clusters;
+      }
+
+      function renderAll() {
+        const filtered = getFilteredTickets();
+        const clusters = computeClusters(filtered);
+        state.clusters = clusters;
+
+        // 1. Update Top KPIs
+        const total = filtered.length;
+        const repTotal = filtered.filter((t) => t.isRepeat).length;
+        const repPct = total ? ((repTotal / total) * 100).toFixed(1) : "0.0";
+
+        document.getElementById("kpiTotal").textContent = total;
+        document.getElementById("kpiRepeatSummary").textContent = `${repTotal} repeated (${repPct}%)`;
+
+        if (clusters.length) {
+          document.getElementById("kpiTopPct").textContent = `${clusters[0].sharePct}%`;
+          document.getElementById("kpiTopName").textContent = `${clusters[0].category} (${clusters[0].count})`;
+        } else {
+          document.getElementById("kpiTopPct").textContent = "0%";
+          document.getElementById("kpiTopName").textContent = "No complaints in filter";
+        }
+
+        document.getElementById("kpiF1").textContent = computeF1(filtered).toFixed(2);
+
+        const reviews = Object.values(state.officerActions);
+        const accepted = reviews.filter((r) => r.decision === "Accepted Root Cause").length;
+        const closed = reviews.filter((r) => r.status === "Preventive Fix Verified").length;
+        const accPct = reviews.length ? Math.round((accepted / reviews.length) * 100) : 0;
+        const clsPct = accepted ? Math.round((closed / accepted) * 100) : 0;
+
+        document.getElementById("kpiAccept").textContent = `${accPct}%`;
+        document.getElementById("kpiReviewMeta").textContent = `${reviews.length} clusters reviewed`;
+        document.getElementById("kpiClosure").textContent = `${clsPct}%`;
+
+        const surgeAlerts = clusters.filter((c) => c.trend !== "STABLE").length;
+        document.getElementById("kpiSurgeCount").textContent = `${surgeAlerts} active 7-day surges`;
+
+        // 2. Render Problem Cards (Exact Count + % + Root Cause + Solutions)
+        document.getElementById("clusterCountBadge").textContent = `${clusters.length} Recurring Problems`;
+        const grid = document.getElementById("problemCardsGrid");
+
+        if (!clusters.length) {
+          grid.innerHTML = `<p class="muted">Selected filter mein koi complaints nahi hain. Reset Filters click karo.</p>`;
+        } else {
+          grid.innerHTML = clusters.map((c) => {
+            const surgeClass = c.trend === "CRITICAL SURGE" ? "surge-high" : (c.trend === "ELEVATED SPIKE" ? "surge-med" : "surge-low");
+            const trendBadge = c.trend === "CRITICAL SURGE" ? "b-red" : (c.trend === "ELEVATED SPIKE" ? "b-amber" : "b-cyan");
+            const act = state.officerActions[c.category];
+            const actStatus = act ? act.status : "Pending Review";
+            const actBadge = actStatus === "Preventive Fix Verified" ? "b-green" : (actStatus === "Team Dispatched" ? "b-cyan" : "b-amber");
+
+            return `
+              <article class="problem-card ${surgeClass}">
+                <div class="p-top">
+                  <div>
+                    <div class="p-title">${esc(c.category)}</div>
+                    <div class="p-dept">${esc(c.dept)} • Hotspot: ${esc(c.hotspot)}</div>
+                  </div>
+                  <span class="badge ${trendBadge}">${esc(c.trend)}</span>
+                </div>
+
+                <div class="stat-strip">
+                  <div><span>Complaints</span><strong style="color:#00e5ff;">${c.count}</strong></div>
+                  <div><span>Total Share</span><strong style="color:#38bdf8;">${c.sharePct}%</strong></div>
+                  <div><span>Repeat Rate</span><strong style="color:${c.repeatPct >= 50 ? '#f87171' : '#fbbf24'};">${c.repeatPct}%</strong></div>
+                </div>
+
+                <div>
+                  <div class="bar-caption">
+                    <span>Share of all complaints: <b>${c.sharePct}%</b> (${c.count} of ${total})</span>
+                    <span>Reopened/Unsat: <b>${c.reopenedPct}%</b></span>
+                  </div>
+                  <div class="bar-track">
+                    <div class="bar-fill ${c.repeatPct >= 50 ? 'danger' : ''}" style="width:${Math.max(6, c.sharePct)}%"></div>
+                  </div>
+                </div>
+
+                <div class="root-box">
+                  <strong>🧠 AI Root Cause:</strong> ${esc(c.rootCause)}
+                </div>
+
+                <div class="sol-box">
+                  <strong>🛠️ Control Room Preventive Solution:</strong>
+                  <ol>${c.solutions.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>
+                </div>
+
+                <div class="card-footer">
+                  <span class="badge ${actBadge}">Status: ${esc(actStatus)}</span>
+                  <button type="button" class="btn-outline btn-action-open" data-cat="${esc(c.category)}">👮 Log Control Room Action</button>
+                </div>
+              </article>
+            `;
+          }).join("");
+
+          grid.querySelectorAll(".btn-action-open").forEach((btn) => {
+            btn.addEventListener("click", () => openOfficerModal(btn.dataset.cat));
+          });
+        }
+
+        // 3. Render Percentage Share Bars
+        const barsEl = document.getElementById("shareBarsContainer");
+        barsEl.innerHTML = clusters.map((c) => `
+          <div class="share-row">
+            <div class="share-head">
+              <strong>${esc(c.category)}</strong>
+              <span><b>${c.count} complaints</b> (${c.sharePct}%)</span>
+            </div>
+            <div class="bar-track" style="height:12px;">
+              <div class="bar-fill ${c.repeatPct >= 50 ? 'danger' : ''}" style="width:${Math.max(4, c.sharePct)}%"></div>
+            </div>
+          </div>
+        `).join("") || `<p class="muted">No data to chart.</p>`;
+
+        // 4. Render Pure SVG MP Map
+        renderSvgMap();
+
+        // 5. Render Governance & Audit Tables
+        renderGovernance();
+      }
+
+      function renderSvgMap() {
+        const svg = document.getElementById("mpSvgMap");
+        const activeDist = document.getElementById("filterDistrict").value;
+
+        // Stylized MP State Silhouette + Interactive District Hotspot Nodes
+        let html = `
+          <path d="M90,190 L135,130 L215,125 L265,65 L325,35 L380,95 L485,115 L540,170 L495,250 L405,260 L300,245 L185,270 L105,245 Z"
+                fill="#0f1b33" stroke="#26406b" stroke-width="2.5" />
+          <text x="20" y="26" fill="#94a3b8" font-size="12" font-weight="700">MADHYA PRADESH — LIVE REPEAT HOTSPOTS</text>
+        `;
+
+        Object.entries(DISTRICTS).forEach(([name, coords]) => {
+          const list = state.tickets.filter((t) => t.district === name);
+          const count = list.length;
+          const rep = list.filter((t) => t.isRepeat).length;
+          const repPct = count ? Math.round((rep / count) * 100) : 0;
+          const radius = Math.max(14, Math.min(34, Math.sqrt(count) * 4.2));
+          const color = repPct >= 50 ? "#ef4444" : (repPct >= 38 ? "#f59e0b" : "#00e5ff");
+          const isSelected = activeDist === name;
+
+          html += `
+            <g class="map-node" data-dist="${esc(name)}" style="cursor:pointer;">
+              <circle cx="${coords.x}" cy="${coords.y}" r="${radius + 7}" fill="${color}" opacity="${isSelected ? '0.32' : '0.14'}" />
+              <circle cx="${coords.x}" cy="${coords.y}" r="${radius}" fill="${color}" fill-opacity="0.72"
+                      stroke="${isSelected ? '#ffffff' : color}" stroke-width="${isSelected ? '3' : '1.5'}" />
+              <text x="${coords.x}" y="${coords.y + 4}" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800">${count}</text>
+              <text x="${coords.x}" y="${coords.y + radius + 16}" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="700">${esc(name)} (${repPct}% rep)</text>
+            </g>
+          `;
+        });
+
+        svg.innerHTML = html;
+        svg.querySelectorAll(".map-node").forEach((node) => {
+          node.addEventListener("click", () => {
+            const d = node.dataset.dist;
+            const sel = document.getElementById("filterDistrict");
+            sel.value = sel.value === d ? "ALL" : d;
+            renderAll();
+          });
+        });
+      }
+
+      function renderGovernance() {
+        const piiTickets = state.tickets.filter((t) => t.piiTypes.length > 0);
+        const totalPii = piiTickets.reduce((s, t) => s + t.piiTypes.length, 0);
+        document.getElementById("govPiiTotal").textContent = totalPii;
+
+        document.getElementById("piiTableBody").innerHTML = piiTickets.slice(0, 8).map((t) => `
+          <tr>
+            <td><code>${esc(t.id)}</code></td>
+            <td>${esc(t.district)}</td>
+            <td><span class="badge b-green">${esc(t.piiTypes.join(", "))}</span></td>
+            <td>${esc(t.cleanText)}</td>
+          </tr>
+        `).join("") || `<tr><td colspan="4">No PII detected.</td></tr>`;
+
+        document.getElementById("auditTableBody").innerHTML = state.auditLog.slice(0, 14).map((a) => `
+          <tr>
+            <td><code>${esc(a.time)}</code></td>
+            <td>${esc(a.module)}</td>
+            <td>${esc(a.eventText)}</td>
+            <td><span class="badge b-green">${esc(a.guardrail)}</span></td>
+          </tr>
+        `).join("");
+      }
+
+      /* =====================================================================
+         6. OFFICER ACTION MODAL
+         ===================================================================== */
+      function openOfficerModal(cat) {
+        const existing = state.officerActions[cat] || {};
+        document.getElementById("modalKey").value = cat;
+        document.getElementById("modalTitle").textContent = `Control Room Action: ${cat}`;
+        document.getElementById("modalDecision").value = existing.decision || "Accepted Root Cause";
+        document.getElementById("modalStatus").value = existing.status || "Team Dispatched";
+        document.getElementById("modalNotes").value = existing.notes || "";
+        document.getElementById("officerModal").classList.remove("hidden");
+      }
+
+      /* =====================================================================
+         7. LIVE AI COMPLAINT DETECTOR + CONTROL ROOM SYNC
+         ===================================================================== */
+      function runLiveDetection() {
+        const raw = document.getElementById("liveText").value.trim();
+        if (!raw) {
+          showToast("Pehle koi complaint text likho!");
+          return;
+        }
+
+        const district = document.getElementById("liveDistrict").value;
+        const ward = document.getElementById("liveWard").value;
+        const { clean, types } = redactPII(raw);
+        const cls = classifyText(clean);
+        const qVec = ngrams(clean);
+
+        // Find similar past tickets BEFORE pushing
+        const matches = state.tickets
+          .map((t) => ({
+            id: t.id,
+            loc: `${t.district} • ${t.ward}`,
+            score: Math.round(similarity(qVec, t.vec) * 100),
+            status: t.status
+          }))
+          .filter((m) => m.score >= 22)
+          .sort((a, b) => b.score - a.score)
+          .slice(0, 4);
+
+        const isDup = matches.some((m) => m.score >= 48);
+
+        // Push new ticket directly into Control Room state!
+        const newTicket = {
+          id: `MP181-LIVE-${state.tickets.length + 1}`,
+          daysAgo: 0,
+          district,
+          ward,
+          trueCategory: cls.category,
+          predCategory: cls.category,
+          dept: cls.dept,
+          signals: cls.signals,
+          cleanText: clean,
+          piiTypes: types,
+          isRepeat: isDup || raw.toLowerCase().includes("repeat") || raw.toLowerCase().includes("pichli") || raw.toLowerCase().includes("baar"),
+          status: isDup ? "Reopened" : "Open",
+          vec: qVec
+        };
+
+        state.tickets.unshift(newTicket);
+        logAudit("Live AI Detector", `New ticket ${newTicket.id} -> ${cls.category} (PII: ${types.join(", ") || "None"})`, "PASS (No Adverse Action)");
+
+        // Refresh Control Room KPIs & clusters
+        document.getElementById("filterDistrict").value = "ALL";
+        document.getElementById("filterDept").value = "ALL";
+        renderAll();
+
+        const cluster = state.clusters.find((c) => c.category === cls.category);
+        const kb = KB[cls.category] || {
+          rootCause: "Emerging localized civic failure — monitor for repeat cluster.",
+          solutions: ["Verify ward-level asset and link to nearest nodal officer."]
+        };
+
+        // Display Live Result
+        document.getElementById("liveResultBox").classList.remove("hidden");
+        document.getElementById("outCategory").textContent = cls.category;
+        document.getElementById("outCount").textContent = cluster ? `${cluster.count} complaints` : "1 complaint";
+        document.getElementById("outShare").textContent = cluster ? `${cluster.sharePct}%` : "0.5%";
+
+        document.getElementById("outPiiTag").textContent = types.length ? `Redacted: ${types.join(", ")}` : "No PII Found";
+        document.getElementById("outRedacted").textContent = clean;
+        document.getElementById("outRootCause").innerHTML =
+          `<strong>🧠 AI Root Cause (${cls.confidence}% confidence):</strong> ${esc(kb.rootCause)}<br/><span class="muted">Matched keywords: ${esc(cls.signals.join(", ") || "context")}</span>`;
+        document.getElementById("outSolutions").innerHTML =
+          `<strong>🛠️ Recommended Control Room Solution:</strong><ol>${kb.solutions.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>`;
+
+        document.getElementById("outDupStatus").innerHTML = isDup
+          ? `<span class="badge b-red">⚠️ REPEATED PROBLEM CONFIRMED — Similar complaints pehle se Control Room mein active hain</span>`
+          : `<span class="badge b-cyan">ℹ️ Tracked &amp; added to Control Room cluster</span>`;
+
+        document.getElementById("outSimilarBody").innerHTML = matches.length
+          ? matches.map((m) => `
+              <tr>
+                <td><code>${esc(m.id)}</code></td>
+                <td>${esc(m.loc)}</td>
+                <td><strong>${m.score}%</strong></td>
+                <td>${esc(m.status)}</td>
+              </tr>
+            `).join("")
+          : `<tr><td colspan="4">No close historical match above 22%.</td></tr>`;
+
+        showToast(`✅ Added to Control Room! ${cls.category} now has ${cluster ? cluster.count : 1} complaints (${cluster ? cluster.sharePct : 0}%).`);
+      }
+
+      /* =====================================================================
+         8. BOOTSTRAP & EVENT WIRING
+         ===================================================================== */
+      function populateDropdowns() {
+        const dSel = document.getElementById("filterDistrict");
+        const liveD = document.getElementById("liveDistrict");
+        const depSel = document.getElementById("filterDept");
+
+        const dNames = Object.keys(DISTRICTS);
+        dSel.innerHTML = `<option value="ALL">All ${dNames.length} MP Districts</option>` +
+          dNames.map((d) => `<option value="${esc(d)}">${esc(d)}</option>`).join("");
+
+        liveD.innerHTML = dNames.map((d) => `<option value="${esc(d)}">${esc(d)}</option>`).join("");
+        updateLiveWards(liveD.value);
+
+        const depts = [...new Set(Object.values(KB).map((k) => k.dept))];
+        depSel.innerHTML = `<option value="ALL">All Line Departments</option>` +
+          depts.map((d) => `<option value="${esc(d)}">${esc(d)}</option>`).join("");
+      }
+
+      function updateLiveWards(dist) {
+        const wSel = document.getElementById("liveWard");
+        const wards = (DISTRICTS[dist] || DISTRICTS.Bhopal).wards;
+        wSel.innerHTML = wards.map((w) => `<option value="${esc(w)}">${esc(w)}</option>`).join("");
+      }
+
+      function syncVoiceGate() {
+        const mode = document.querySelector('input[name="channelMode"]:checked').value;
+        const box = document.getElementById("voiceConsentPanel");
+        const checked = document.getElementById("voiceConsentCheck").checked;
+        const btn = document.getElementById("btnRunAI");
+
+        if (mode === "voice") {
+          box.classList.remove("hidden");
+          btn.disabled = !checked;
+        } else {
+          box.classList.add("hidden");
+          btn.disabled = false;
+        }
+      }
+
+      function wireEvents() {
+        // Tabs
+        document.querySelectorAll(".tab-btn").forEach((b) => {
+          b.addEventListener("click", () => {
+            document.querySelectorAll(".tab-btn").forEach((x) => x.classList.remove("active"));
+            document.querySelectorAll(".tab-pane").forEach((p) => p.classList.remove("active"));
+            b.classList.add("active");
+            document.getElementById(b.dataset.tab).classList.add("active");
+          });
+        });
+
+        // Filters
+        document.getElementById("filterDistrict").addEventListener("change", renderAll);
+        document.getElementById("filterDept").addEventListener("change", renderAll);
+        document.getElementById("btnResetFilters").addEventListener("click", () => {
+          document.getElementById("filterDistrict").value = "ALL";
+          document.getElementById("filterDept").value = "ALL";
+          renderAll();
+        });
+
+        // Officer Modal
+        document.getElementById("btnCloseModal").addEventListener("click", () => {
+          document.getElementById("officerModal").classList.add("hidden");
+        });
+
+        document.getElementById("officerForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const cat = document.getElementById("modalKey").value;
+          const decision = document.getElementById("modalDecision").value;
+          const status = document.getElementById("modalStatus").value;
+          const notes = document.getElementById("modalNotes").value.trim();
+
+          state.officerActions[cat] = { decision, status, notes };
+          logAudit("Control Room Officer", `${cat} -> ${decision} | ${status}`, "PASS (Human Verified)");
+          document.getElementById("officerModal").classList.add("hidden");
+          renderAll();
+          showToast(`✅ Control Room status updated for ${cat}`);
+        });
+
+        // Live Detector
+        document.getElementById("liveDistrict").addEventListener("change", (e) => updateLiveWards(e.target.value));
+        document.querySelectorAll(".sample-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const s = SAMPLES[btn.dataset.key];
+            if (!s) return;
+            document.getElementById("liveDistrict").value = s.district;
+            updateLiveWards(s.district);
+            document.getElementById("liveWard").value = s.ward;
+            document.getElementById("liveText").value = s.text;
+          });
+        });
+
+        document.querySelectorAll('input[name="channelMode"]').forEach((r) => r.addEventListener("change", syncVoiceGate));
+        document.getElementById("voiceConsentCheck").addEventListener("change", syncVoiceGate);
+        document.getElementById("btnRunAI").addEventListener("click", runLiveDetection);
+      }
+
+      // Start App
+      initDataset();
+      populateDropdowns();
+      wireEvents();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
